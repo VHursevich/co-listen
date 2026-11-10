@@ -9,3 +9,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest -v && python3 example.py
+      - run: python3 fixtures/generate.py && git diff --exit-code fixtures
+      - run: python3 -m radio fixtures/catalog.csv fixtures/plays.csv 2025-02-01 -k 3 test
