@@ -61,6 +61,8 @@ def snapshots(path, items, day, horizon=14, min_seconds=30):
         if when < day:
             history[user].add(key)
         elif (when - day).days < horizon:
+            # Count a listener even when all of their plays are later releases.
+            targets.setdefault(user, set())
             if items[key].available <= day:
                 targets[user].add(key)
             else:

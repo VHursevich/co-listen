@@ -77,3 +77,15 @@ class TestRadio(unittest.TestCase):
                 "E"
             ),
         )
+
+
+class Coverage(unittest.TestCase):
+    def test_only_future_titles(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "plays"
+            f.write_text(
+                "day,listener,recording,seconds\n2025-02-01,first,A,35\n2025-02-14,late,N,35\n"
+            )
+            items = catalog("fixtures/catalog.csv")
+            _, targets, n = snapshots(f, items, date(2025, 2, 1))
+            self.assertEqual((targets, n), ({"first": {"A"}, "late": set()}, 1))
